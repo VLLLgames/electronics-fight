@@ -249,9 +249,10 @@ PODERES.joel = {
     // Ancla de velero y chips de Analog, por turnos
     especial(f) {
       const k = f.mar = ((f.mar ?? -1) + 1) % 3;
-      if (k === 2) {   // toca el clarinete: notas que van ondulando
-        for (let i = 0; i < 5; i++) J.proj.push({ tipo: 'notac', color: i % 3, duenyo: f, x: f.x + f.mira * 22, y: f.y - 76 * f.s - (i % 2) * 12, vx: f.mira * 4.4, vy: 0, g: 0, r: 11, dmg: 2.4, stun: 14, fase: i * 1.3, retraso: i * 5 });
-        texto(pick(['¡SOLO DE CLARINETE!', '¡TURURÚ!', '¡ESCUCHA ESTE AGUDO!']), f.x, f.y - 136 * f.s, '#ffd23f', 2);
+      if (k === 2) {   // lanza el clarinete dando vueltas y detrás salen las notas ondulando
+        J.proj.push({ tipo: 'clarinete', duenyo: f, x: f.x + f.mira * 24, y: f.y - 80 * f.s, vx: f.mira * 5, vy: -1.2, g: 0.04, r: 14, dmg: 6, stun: 18, txt: '¡TURURÚ!' });
+        for (let i = 0; i < 5; i++) J.proj.push({ tipo: 'notac', color: i % 3, duenyo: f, x: f.x + f.mira * 22, y: f.y - 76 * f.s - (i % 2) * 12, vx: f.mira * 4.4, vy: 0, g: 0, r: 11, dmg: 1.6, stun: 12, fase: i * 1.3, retraso: 6 + i * 5 });
+        texto(pick(['¡SOLO DE CLARINETE!', '¡TOMA CLARINETAZO!', '¡ESCUCHA ESTE AGUDO!']), f.x, f.y - 136 * f.s, '#ffd23f', 2);
         return;
       }
       if (k === 0) J.proj.push({ tipo: 'ancla', duenyo: f, x: f.x + f.mira * 24, y: f.y - 82 * f.s, vx: f.mira * 5.5, vy: -2, g: 0.09, r: 15, dmg: 9, stun: 22, txt: '¡A BABOR!' });

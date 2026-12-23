@@ -14,7 +14,7 @@ const PERSONAJES = [
     tema: 'oro',
   },
   {
-    id: 'vicent', nombre: 'VICENT', apodo: 'EL QUE SIEMPRE SE RÍE',
+    id: 'vicent', nombre: 'VICENT', apodo: 'SALVEM EL CABANYAL',
     escala: 1.0, velocidad: 2.5, salto: 8.0, fuerza: 1.0, rapidez: 0.9,
     nervioso: false, trepa: false,
     ropa: { tipo: 'camiseta', camisa: ['#1e1e24', '#34343e', '#4a4a56'], raya: '#e8e8e8', pantalon: ['#101014', '#1e1e24', '#2e2e38'], piel: ['#c48460', '#eeb088', '#ffd4b0'], zapato: ['#0e0e10', '#2a2a2e'], mangaLarga: true, pantalonLargo: true },

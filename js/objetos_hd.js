@@ -961,27 +961,47 @@ const HD = (() => {
     for (let i = 0; i < 4; i++) rect(g, 10, 12 + i, 50, 1, i % 2 ? '#e8e8f0' : '#b8b8c4');   // cuerdas
     contorno(c);
   });
-  // Vicent: la manifestación con la pancarta de SALVEM EL CABANYAL (vecinos andando debajo)
+  // Vicent: la manifestación de SALVEM EL CABANYAL, mucha gente en dos filas con la pancarta, puños en alto y carteles
   const pancarta = (f) => {
-    const t1 = textoCanvas('SALVEM', 1, '#1a1a22', ''), t2 = textoCanvas('EL CABANYAL', 1, '#c01a1a', '');
-    return hecho('pancarta' + f, 160, 96, (g, w, h, c) => {
-      const pal = ['#5a3410', '#8a5a20', '#c08a40'];
-      for (const x of [14, 146]) volumen(g, w, h, t => t.fillRect(x - 2, 4, 4, 60), pal, { cil: true, borde: false });
-      volumen(g, w, h, t => t.fillRect(12, 8, 136, 34), ['#c8c0b0', '#e8e2d4', '#fffaf0', '#ffffff'], { redondez: 0.08, borde: false });
-      g.drawImage(t1, Math.round(80 - t1.width / 2), 11); g.drawImage(t2, Math.round(80 - t2.width / 2), 25);
-      rect(g, 16, 38, 128, 2, '#2a8a3a');
-      // vecinos: cabezas y piernas que andan
-      const cuerpos = ['#3a5a8a', '#8a3a3a', '#3a7a4a', '#7a6a3a', '#5a3a7a'];
-      for (let i = 0; i < 5; i++) {
-        const x = 22 + i * 29, paso = ((f + i) % 2) ? 4 : -4;
-        trazo(g, x, 74, x - paso, 94, 3, '#24242c'); trazo(g, x, 74, x + paso, 94, 3, '#24242c');
-        volumen(g, w, h, t => t.fillRect(x - 7, 48, 14, 28), ['#1a1a22', cuerpos[i], cuerpos[i], '#d4d4e2'], { redondez: 0.3, borde: false });
-        volumen(g, w, h, t => elip(t, x, 44, 6, 6), PIEL, { borde: false });
-        trazo(g, x - 6, 52, x - 2, 38, 2, PIEL[2]);
+    const t1 = textoCanvas('SALVEM', 2, '#1a1a22', ''), t2 = textoCanvas('EL CABANYAL', 1, '#c01a1a', '');
+    return hecho('pancarta' + f, 300, 112, (g, w, h, c) => {
+      const cuerpos = ['#3a5a8a', '#8a3a3a', '#3a7a4a', '#7a6a3a', '#5a3a7a', '#2a6a7a', '#a8602a', '#4a4a56', '#b04a6a'];
+      const pelos = ['#2a1a10', '#5a3a1a', '#c8c8c8', '#1a1a1a', '#8a5a2a', '#e8d8a0'];
+      const persona = (x, pie, i, k, puño) => {   // k = tamaño (los de atrás algo más pequeños)
+        const paso = ((f + i) % 2) ? 4 * k : -4 * k, cad = pie - 20 * k, hom = cad - 26 * k;
+        trazo(g, x, cad, x - paso, pie, 3 * k, '#24242c'); trazo(g, x, cad, x + paso, pie, 3 * k, '#24242c');
+        volumen(g, w, h, t => t.fillRect(x - 7 * k, hom, 14 * k, 28 * k), ['#1a1a22', cuerpos[i % 9], cuerpos[i % 9], '#d4d4e2'], { redondez: 0.3, borde: false });
+        volumen(g, w, h, t => elip(t, x, hom - 4 * k, 6 * k, 6 * k), PIEL, { borde: false });
+        rect(g, Math.round(x - 6 * k), Math.round(hom - 10 * k), Math.round(12 * k), Math.round(4 * k), pelos[i % 6]);
+        if (puño) { const up = ((f + i) % 4 < 2) ? 2 : 0; trazo(g, x + 5 * k, hom + 4 * k, x + 9 * k, hom - 18 * k - up, 3 * k, cuerpos[i % 9]); disco(g, x + 9 * k, hom - 19 * k - up, 3 * k, PIEL[2]); }
+      };
+      // fila de atrás, con carteles verdes
+      for (let i = 0; i < 10; i++) {
+        const x = 14 + i * 30;
+        if (i % 3 === 1) { trazo(g, x + 6, 70, x + 6, 16, 2, '#8a5a20'); volumen(g, w, h, t => t.fillRect(x - 8, 8, 28, 18), ['#1a5a2a', '#2a8a3a', '#3aaa4a'], { borde: false }); rect(g, x - 4, 15, 20, 2, '#ffffff'); rect(g, x - 4, 19, 14, 2, '#ffffff'); }
+        persona(x, 100, i + 3, 0.85, i % 3 === 2);
       }
+      // la pancarta grande
+      const pal = ['#5a3410', '#8a5a20', '#c08a40'];
+      for (const x of [62, 238]) volumen(g, w, h, t => t.fillRect(x - 2, 2, 4, 76), pal, { cil: true, borde: false });
+      volumen(g, w, h, t => t.fillRect(58, 2, 184, 44), ['#c8c0b0', '#e8e2d4', '#fffaf0', '#ffffff'], { redondez: 0.08, borde: false });
+      g.drawImage(t1, Math.round(150 - t1.width / 2), 5); g.drawImage(t2, Math.round(150 - t2.width / 2), 29);
+      rect(g, 62, 42, 176, 2, '#2a8a3a');
+      // fila de delante
+      for (let i = 0; i < 9; i++) persona(26 + i * 31, 110, i, 1, i % 4 === 3);
       contorno(c);
     });
   };
+  // Joel: su clarinete negro con llaves plateadas y la campana abierta
+  const clarinete = () => hecho('clarinete', 48, 14, (g, w, h, c) => {
+    volumen(g, w, h, t => t.fillRect(4, 5, 34, 5), ['#0a0a10', '#1e1e26', '#34343e', '#5a5a66'], { cilH: true, brillo: '#8a8a9a', borde: false });
+    volumen(g, w, h, t => poli(t, [[36, 4], [46, 1], [46, 13], [36, 10]]), ['#0a0a10', '#1e1e26', '#34343e', '#5a5a66'], { cilH: true, borde: false });   // campana
+    volumen(g, w, h, t => poli(t, [[0, 6], [4, 5], [4, 10], [0, 8]]), ['#2a2a32', '#4a4a56', '#6a6a78'], { borde: false });   // boquilla
+    for (const x of [8, 14, 18, 24, 28, 33]) rect(g, x, 4, 2, 1, '#e8e8f0');
+    for (const x of [11, 21, 30]) { rect(g, x, 6, 2, 2, '#d4d4e2'); rect(g, x, 6, 1, 1, '#ffffff'); }
+    for (const x of [15, 26]) rect(g, x, 3, 1, 8, '#c4c4d0');
+    contorno(c);
+  });
   // David: su móvil, con el que lo fotografía y lo documenta todo (visto por detrás, con las tres cámaras y el flash)
   const camara = () => hecho('camara', 20, 34, (g, w, h, c) => {
     volumen(g, w, h, t => t.fillRect(1, 1, 18, 32), ['#14141a', '#26262e', '#3a3a46', '#5a5a6a'], { redondez: 0.35, brillo: '#9a9aaa', borde: false });
@@ -1080,7 +1100,7 @@ const HD = (() => {
 
   const esferaGrande = () => esfera(3.2);
 
-  return { bufanda, risa, bajo, pancarta, camara, biberon, micro, carrito, ancla, chip, tesla, tiza, examen, robot,
+  return { clarinete, bufanda, risa, bajo, pancarta, camara, biberon, micro, carrito, ancla, chip, tesla, tiza, examen, robot,
     cafe, cafetera, lata, trasto, pez, escopeta, perdigon, cartelLim, numeroTel, piedra, farola, blabla, patrulla, comida, pollo, seVende, botellin,
     cerdito, marciano, insta, gafasNat, bici, zapatilla, esferaGrande, balon, llave, ascensor, sushi, demolicion, esfera, pintura, rodillo, camion, monitor, pesa, casco, moto, gondolero, arcoiris, rotulador, bolaFuegoHD, formula1, caja, aceituna, bloque, tnt, olla, garbanzo, tocino, ajedrez, trompetilla, fanta, marisco, chupito, culo, nota, ampli, cerbatana, dardo, paella, verdura, coca, manchaChoco, porro, alfombra,
     patin, radio, notaColor, estrella, bolaDisco, pico };
